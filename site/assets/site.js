@@ -43,6 +43,14 @@
     });
   }
 
+  /* ---------- Videos: playing one pauses the others ---------- */
+  var vids = [].slice.call(doc.querySelectorAll("video"));
+  vids.forEach(function (v) {
+    v.addEventListener("play", function () {
+      vids.forEach(function (o) { if (o !== v) o.pause(); });
+    });
+  });
+
   /* ---------- Scroll progress, header state, hero parallax (one rAF loop) ---------- */
   var bar = doc.createElement("div");
   bar.className = "progress";
@@ -84,7 +92,7 @@
   var sel = [
     "main h2", ".sec .lead", ".feat", ".card", ".fact", ".stat", ".timeline", ".timeline li", ".flow", ".flow li",
     ".steps5 li", ".steps li", ".tiles li", ".table-wrap", "tbody tr", ".contact", ".nextlink", ".quote",
-    ".prose h3", ".marquee", ".answer", ".prose > p", ".prose > ul"
+    ".prose h3", ".marquee", ".answer", ".prose > p", ".prose > ul", ".demo", ".demos-h", ".cats figure"
   ].join(",");
   var els = [].slice.call(doc.querySelectorAll(sel)).filter(function (e) { return !e.closest(".hero"); });
   var counts = [].slice.call(doc.querySelectorAll("[data-count]"));

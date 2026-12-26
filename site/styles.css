@@ -209,6 +209,25 @@ ul.plain li{margin-bottom:8px}
 .fact b{display:block;font-family:var(--head);font-size:44px;line-height:1;color:var(--navy)}
 .fact span{font-size:15px}
 
+/* videos and transcripts */
+.demo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.5vw,48px);align-items:center;margin:34px 0 0}
+.demo h3{font-size:32px;margin:0 0 10px}
+.demos-h{font-size:clamp(30px,3.6vw,40px);margin:clamp(48px,6vw,76px) 0 10px}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--navy-d);border-radius:var(--r) 0 0 var(--r);box-shadow:0 14px 34px rgba(25,45,64,.16)}
+.film video:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.transcript summary{cursor:pointer;font-weight:700;color:var(--teal);padding:10px 0}
+.transcript p{font-size:16px;color:var(--slate)}
+
+/* creative department */
+.cats{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cats .big{font-size:clamp(20px,2.1vw,24px);line-height:1.35;font-weight:700}
+.cats-ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cats figure{margin:0}
+.cats figure:last-child{margin-top:44px}
+.cats img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r) 0 0 var(--r)}
+.cats figcaption{padding-top:10px;font-size:15px;line-height:1.4;color:var(--slate)}
+.cats figcaption b{display:block;font-size:17px;color:var(--ink)}
+
 /* contact band */
 .band{position:relative;overflow:hidden;background:linear-gradient(135deg,#1B2B3B,#2E445A 60%,#235068);color:var(--paper);border-radius:72px 0 0 0;padding:clamp(60px,8vw,104px) 0}
 .band::before{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(70,228,220,.5),transparent 70%);filter:blur(50px);animation:drift 12s ease-in-out infinite alternate;z-index:0}
@@ -334,7 +353,7 @@ article.prose p,article.prose li{font-size:17.5px}
   .split .sticky{position:static}.bigicon{display:none}
   .flow,.steps5{grid-template-columns:1fr 1fr}
   .flow li::after,.steps5 li::after,.loopback{display:none}
-  .tiles{grid-template-columns:minmax(0,1fr)}
+  .tiles,.demo,.cats{grid-template-columns:minmax(0,1fr)}
   .loopnote::before{content:"\21BA "}
 }
 @media(max-width:860px){
